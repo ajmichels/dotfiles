@@ -17,7 +17,7 @@ path=($HOME/.local/bin $path)
 
 # load other files (including machine specific ones)
 if [[ -d ~/.zshenv.d && -n ~/.zshenv.d/*([^.]*)(.|^/)(#qN) ]]; then
-    for file in ~/.zshenv.d/*(.N); do
+    for file in ~/.zshenv.d/*(-.N); do
         source "$file"
     done
 fi
