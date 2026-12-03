@@ -125,3 +125,19 @@ function dl_video() {
     local DATE=$(date +%Y%m%d%H%M%S)
     ffmpeg -i "$1" -c copy "~/Downloads/video-${DATE}.mp4"
 }
+
+function saml() {
+  local input
+  # Read from argument or stdin
+  if [ -n "$1" ]; then input="$1"; else input=$(cat); fi
+  
+  # 1. Clean up URL encoding (common in HTTP-Redirect bindings)
+  # 2. Convert URL-safe base64 characters
+  # 3. Decode base64 and pretty-print XML with syntax highlighting
+  echo "$input" \
+    | sed 's/%2B/+/g; s/%2F/\//g; s/%3D/=/g' \
+    | sed -e 's/-/+/' -e 's/_/\//' \
+    | base64 -d 2>/dev/null \
+    | xmllint --format --recover -
+}
+
