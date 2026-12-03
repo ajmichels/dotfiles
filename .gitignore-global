@@ -2,3 +2,7 @@
 *.swp
 *.tags
 .DS_Store
+
+**/.claude/settings.local.json
+*.local.json
+*.local.md
