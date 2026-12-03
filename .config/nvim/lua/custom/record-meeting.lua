@@ -108,7 +108,7 @@ local state = {
 }
 
 local REMINDER_INTERVAL_MS = 60 * 60 * 1000 -- nudge every hour
-local MAX_DURATION_MS = 3 * 60 * 60 * 1000 -- auto-stop after 3 hours
+local MAX_DURATION_MS = 4 * 60 * 60 * 1000 -- auto-stop after 4 hours
 
 -- wav has no trailing index to lose, so an abrupt cutoff (e.g. a sleep-hook
 -- race tearing down the audio device mid-write) still leaves a readable
@@ -160,7 +160,8 @@ Rules:
   self-references, replies to a question the same person just asked).
 - You do not know real names. Keep corrected labels as "Speaker 1", "Speaker 2", etc. Do not guess
   real names.
-- Output ONLY markdown in this exact structure, nothing else, no preamble, no code fences:
+- Output ONLY markdown in this exact structure, nothing else, no preamble:
+- Do not wrap the output in a code fence
 
 ```markdown
 ## Claude Meeting Summary
