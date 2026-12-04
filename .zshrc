@@ -46,6 +46,7 @@ zinit wait'0' lucid light-mode for \
 
 # Load completions
 autoload -U compinit && compinit
+setopt complete_aliases
 
 zinit cdreplay -q # replay cache completion
 
